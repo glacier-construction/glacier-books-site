@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glacier Books: returning to your computer</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+<h1>Glacier Books</h1>
+<p id="message">Returning the sign-in to Glacier Books on this computer&hellip;</p>
+<p id="manual" hidden>If nothing happens, this computer is not waiting for a sign-in. Run
+<code>glacier-books connect</code> again on the computer where Glacier Books is installed.</p>
+</main>
+<script>
+(function () {
+  var query = window.location.search;
+  var looksLikeReturn = /[?&]state=/.test(query) && (/[?&]code=/.test(query) || /[?&]error=/.test(query));
+  if (!looksLikeReturn) {
+    document.getElementById("message").textContent = "There is no sign-in to return.";
+    document.getElementById("manual").hidden = false;
+    return;
+  }
+  window.location.replace("http://127.0.0.1:8765/callback" + query);
+  window.setTimeout(function () { document.getElementById("manual").hidden = false; }, 5000);
+})();
+</script>
+</body>
+</html>
