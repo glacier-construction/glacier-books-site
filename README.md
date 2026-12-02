@@ -10,6 +10,7 @@ This repository belongs to Glacier Construction, Inc. It holds these pages and n
 | Disconnected | `disconnect/index.html` | Disconnect address |
 | Terms of use | `terms/index.html` | End-user licence agreement address |
 | Privacy policy | `privacy/index.html` | Privacy policy address |
+| Sign-in return | `callback/index.html` | Redirect address: passes Intuit's one-time sign-in code to Glacier Books on the computer that started the sign-in |
 
 Served by GitHub Pages from the `main` branch at
 https://glacier-construction.github.io/glacier-books-site/
